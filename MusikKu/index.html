@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MusikKu — Katalog Musik Deezer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-[#fcf7e6] text-[#3b2918] min-h-screen">
+    <!-- SIDEBAR KIRI -->
+    <aside class="fixed left-0 top-0 z-30 w-72 h-screen bg-[#fffdf6] border-r border-[#e6d39c] flex flex-col">
+        <!-- Logo -->
+        <div class="px-6 py-6 border-b border-[#efe0ad]">
+            <a href="#beranda" class="flex items-center gap-3 font-bold text-xl text-[#3b2918]">
+                <span class="w-10 h-10 rounded-xl bg-[#6e4726] text-[#fdf3cf] flex items-center justify-center text-lg">
+                ♪
+                </span>
+                MusikKu
+            </a>
+            <p class="text-xs text-[#8a6d4b] mt-2">Temukan musik favoritmu</p>
+        </div>
+
+        <!-- Navigasi -->
+        <div class="px-4 py-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#a18761] px-3 mb-3">
+                Menu
+            </p>
+            <nav class="space-y-2">
+                <a href="#beranda"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl bg-[#f5e4a8] text-[#57371c] font-semibold text-sm">
+                    <span class="text-lg">⌂</span>
+                    Beranda
+                </a>
+                <a href="#katalog"
+                class="flex items-center gap-3 px-4 py-3 rounded-xl text-[#6e5234] hover:bg-[#fcf1d1] transition text-sm">
+                    <span class="text-lg">♫</span>
+                    Daftar Lagu
+                </a>
+            </nav>
+        </div>
+
+        <!-- Pencarian -->
+        <div class="px-4 pb-5">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#a18761] px-3 mb-3">
+                Pencarian
+            </p>
+
+            <form id="formCari" class="space-y-2">
+                <input
+                id="inputCari"
+                type="text"
+                placeholder="Cari lagu atau penyanyi..."
+                class="w-full rounded-xl bg-[#fcf7e6] border border-[#d9be76] px-3 py-2.5 text-xs text-[#332212] placeholder-[#9c8456] focus:outline-none focus:border-[#6e4726]"
+                />
+                <div class="flex gap-2">
+                    <button
+                        type="submit"
+                        class="flex-1 rounded-xl bg-[#6e4726] hover:bg-[#57371c] text-[#fdf5d9] text-xs font-semibold px-3 py-2 cursor-pointer transition">
+                        Cari
+                    </button>
+                    <button
+                        id="btnReset"
+                        type="button"
+                        class="rounded-xl bg-[#f5e4a8] hover:bg-[#ebd488] border border-[#d9be76] text-[#4d331b] text-xs font-medium px-3 py-2 cursor-pointer transition">
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Playlist -->
+        <div class="flex-1 min-h-0 overflow-y-auto px-4 pb-5">
+            <div id="bagianPlaylist" class="space-y-4">
+                <div class="px-2">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-[#a18761]">
+                    Koleksi Kamu
+                    </p>
+                    <div class="flex items-center justify-between mt-2">
+                        <h2 class="text-lg font-bold text-[#332212]">
+                        Playlist
+                        </h2>
+                        <span class="text-xl text-[#8a5a2b]">♫</span>
+                    </div>
+                    <p id="infoPlaylist" class="text-xs text-[#785c3d] mt-1">
+                        0 lagu tersimpan
+                    </p>
+                </div>
+
+                <!-- Form Playlist Baru -->
+                <form id="formPlaylistBaru" class="flex gap-2">
+                <input
+                    id="inputNamaPlaylist"
+                    type="text"
+                    placeholder="Nama playlist..."
+                    class="w-full min-w-0 rounded-xl bg-[#fcf7e6] border border-[#d9be76] px-3 py-2.5 text-xs text-[#332212] placeholder-[#9c8456] focus:outline-none focus:border-[#6e4726]"
+                />
+                <button
+                    type="submit"
+                    class="rounded-xl bg-[#6e4726] hover:bg-[#57371c] text-[#fdf5d9] text-xs font-semibold px-3 py-2 cursor-pointer transition shrink-0">
+                    +
+                </button>
+                </form>
+
+                <!-- Daftar Playlist -->
+                <div id="daftarPlaylist" class="divide-y divide-[#efe0ad]">
+                </div>
+
+                <!-- Kosongkan Playlist -->
+                <button
+                    id="btnKosongkanPlaylist"
+                    type="button"
+                    class="w-full rounded-xl bg-[#f5e4a8] hover:bg-[#ebd488] border border-[#d9be76] text-[#4d331b] text-xs font-medium px-3 py-2.5 cursor-pointer transition">
+                    Kosongkan Playlist
+                </button>
+            </div>
+        </div>
+
+        <!-- Bagian Bawah Sidebar -->
+        <div class="px-6 py-4 border-t border-[#efe0ad]">
+            <p class="text-xs text-[#8a6d4b] text-center">
+                MusikKu · Deezer Music API
+            </p>
+        </div>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="ml-72 min-h-screen flex flex-col">
+        <!-- HEADER -->
+        <header class="h-16 bg-[#fffdf6]/95 backdrop-blur border-b border-[#e6d39c] sticky top-0 z-20 px-6 sm:px-8 flex items-center justify-between">
+            <div>
+                <p class="text-xl font-bold text-[#3b2918]">
+                    MusikKu
+                </p>
+                <p class="text-sm text-[#8a6d4b]">
+                    Music Collection
+                </p>
+            </div>
+            <a href="#katalog"
+                class="text-sm font-medium text-[#6e5234] hover:text-[#3b2918]">
+                Jelajahi Musik
+            </a>
+        </header>
+
+        <!-- HERO -->
+        <section id="beranda"
+            class="bg-gradient-to-b from-[#f8e8b0] to-[#fcf7e6] border-b border-[#e6d39c] px-6 sm:px-8 py-10 sm:py-12">
+            <div class="w-full">
+                <div class="max-w-xl space-y-3">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-[#5c3b1e] bg-[#edd282] border border-[#d4b259] px-3 py-1 rounded-full">
+                        Deezer Music API
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#332212] leading-tight">
+                        Jelajahi Lagu & Album Pilihanmu
+                    </h1>
+                    <p class="text-sm sm:text-base text-[#6b5033]">
+                        Temukan lagu, penyanyi, atau album yang ingin kamu dengarkan dan lihat informasi lengkapnya.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HASIL PENCARIAN -->
+        <main id="katalog"
+            class="w-full px-6 sm:px-8 py-8 flex-1 space-y-6">
+
+            <!-- Judul dan Pengurutan -->
+            <section>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e6d39c] pb-4">
+                    <div>
+                        <h2 class="text-xl font-semibold text-[#332212]">
+                        Hasil Pencarian
+                        </h2>
+                        <p id="statusInfo"
+                        class="text-xs sm:text-sm text-[#785c3d] mt-1">
+                        Belum ada pencarian
+                        </p>
+                    </div>
+
+                    <select
+                        id="urutkan"
+                        class="rounded-xl bg-[#fffdf6] border border-[#d9be76] px-3 py-2 text-xs sm:text-sm text-[#3b2918] focus:outline-none focus:border-[#6e4726]">
+                        <option value="default">Urutan: Relevan</option>
+                        <option value="title-asc">Judul (A - Z)</option>
+                        <option value="artist-asc">Penyanyi (A - Z)</option>
+                        <option value="duration-desc">Durasi Terpanjang</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- GRID LAGU -->
+            <section>
+                <div id="gridLagu"
+                class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div class="col-span-full rounded-2xl border border-dashed border-[#d9be76] bg-[#fffdf6] px-6 py-16 text-center space-y-2">
+                        <p class="text-3xl text-[#8a5a2b]">♫</p>
+                        <p class="text-base font-medium text-[#473019]">
+                        Belum ada lagu yang ditampilkan
+                        </p>
+                        <p class="text-xs sm:text-sm text-[#7d6040]">
+                        Masukkan kata kunci di kolom pencarian untuk melihat daftar lagu.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="border-t border-[#e6d39c] bg-[#fffdf6] px-6 py-5 text-center">
+        <p class="text-xs text-[#8a6d4b]">
+            © 2026 MusikKu. Temukan musik favoritmu.
+        </p>
+        </footer>
+    </div>
+
+
+    <!-- MODAL DETAIL LAGU -->
+    <div id="modalDetail"
+        class="hidden fixed inset-0 z-50 bg-[#332212]/60 flex items-center justify-center p-4">
+        <div class="bg-[#fffdf6] border border-[#e2cb8b] rounded-2xl max-w-md w-full overflow-hidden shadow-xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-[#efe0ad]">
+                <h3 id="judulModal"
+                    class="font-bold text-[#332212] truncate pr-4">
+                    Detail Lagu
+                </h3>
+                <button
+                    id="tutupModal"
+                    type="button"
+                    class="text-[#7d6040] hover:text-[#332212] text-xl leading-none cursor-pointer">
+                    &times;
+                </button>
+            </div>
+            <div id="isiModal"
+                class="p-5 space-y-4 text-sm text-[#4a331c] overflow-y-auto">
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>

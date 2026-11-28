@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kalkulator Sederhana</title>
+</head>
+<body>
+
+    <h2>KALKULATOR SEDERHANA</h2>
+    <hr>
+
+    <p>Masukkan Angka Pertama:</p>
+    <input type="number" id="angka1" placeholder="Angka pertama">
+
+    <p>Pilih Operator:</p>
+    <select id="operator">
+        <option value="+">Penjumlahan (+)</option>
+        <option value="-">Pengurangan (-)</option>
+        <option value="*">Perkalian (×)</option>
+        <option value="/">Pembagian (÷)</option>
+    </select>
+
+    <p>Masukkan Angka Kedua:</p>
+    <input type="number" id="angka2" placeholder="Angka kedua">
+
+    <br><br>
+
+    <button onclick="hitung()">HITUNG</button>
+
+    <hr>
+
+    <h3>HASIL PERHITUNGAN</h3>
+    <h2 id="hasil">0</h2>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

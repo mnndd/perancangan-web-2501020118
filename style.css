@@ -69,6 +69,7 @@ body {
     position: relative; 
     box-shadow: 2px 2px 0px var(--window-border); 
 }
+
 .folder::before { 
     content: ''; 
     position: absolute; 
